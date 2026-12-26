@@ -1,0 +1,4 @@
+---
+title: "Início"
+translationKey: "home"
+---

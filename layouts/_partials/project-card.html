@@ -1,0 +1,47 @@
+<article class="project-card">
+
+    <div class="project-card-header">
+        <span class="project-type">
+            {{ .Params.projectType }}
+        </span>
+
+        {{ with .Params.status }}
+        <span class="project-status">{{ . }}</span>
+        {{ end }}
+    </div>
+
+    <h2 class="project-title">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </h2>
+
+    <p class="project-description">{{ .Description }}</p>
+
+    {{ with .Params.technologies }}
+    <div class="project-technologies">
+        {{ range . }}
+        <span class="technology-tag">{{ . }}</span>
+        {{ end }}
+    </div>
+    {{ end }}
+
+    <div class="project-links">
+        <a href="{{ .RelPermalink }}">
+            {{ if eq .Language.Lang "pt-br" }}
+                Ver detalhes
+            {{ else }}
+                View details
+            {{ end }}
+        </a>
+
+        {{ with .Params.repository }}
+        <a href="{{ . }}" target="_blank"
+           rel="noopener noreferrer">GitHub</a>
+        {{ end }}
+
+        {{ with .Params.website }}
+        <a href="{{ . }}" target="_blank"
+           rel="noopener noreferrer">Demo</a>
+        {{ end }}
+    </div>
+
+</article>
